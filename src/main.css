@@ -1,0 +1,12 @@
+@import 'tailwindcss';
+
+@plugin 'fluid-tailwindcss' {
+  minviewport:;
+  maxviewport:;
+}
+
+@utility container {
+  max-width:;
+  padding-inline: --spacing(4);
+  margin-inline: auto;
+}
