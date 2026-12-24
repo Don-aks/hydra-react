@@ -37,6 +37,7 @@
   --color-surface-raised: #403a5f;
 
   --radius: --spacing(10);
+  --default-transition-duration: 300ms;
 }
 
 @layer base {
