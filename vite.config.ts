@@ -5,6 +5,7 @@ import babel from '@rolldown/plugin-babel';
 
 import { imagetools } from 'vite-imagetools';
 import tailwindcss from '@tailwindcss/vite';
+import svgr from 'vite-plugin-svgr';
 
 export default {
   base: './',
@@ -16,5 +17,13 @@ export default {
     },
   },
 
-  plugins: [react(), babel({ presets: [reactCompilerPreset()] }), tailwindcss(), imagetools()],
+  plugins: [
+    react(),
+    babel({ presets: [reactCompilerPreset()] }),
+
+    tailwindcss(),
+    imagetools(),
+
+    svgr(),
+  ],
 };
