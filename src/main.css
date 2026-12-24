@@ -6,6 +6,10 @@
 }
 
 @custom-variant hover {
+  &:active {
+    @slot;
+  }
+
   @media (any-hover: hover) {
     &:hover {
       @slot;
