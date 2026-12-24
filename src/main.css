@@ -5,6 +5,14 @@
   maxviewport: 1440;
 }
 
+@custom-variant hover {
+  @media (any-hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
 @utility container {
   max-width: --spacing(318);
   padding-inline: --spacing(4);
