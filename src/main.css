@@ -13,11 +13,22 @@
 
 @theme {
   --font-primary: Montserrat, system-ui;
+
+  --color-brand: #8176af;
+  --color-brand-light: #c0b7e8;
+  --color-brand-deep: #343045;
+
+  --color-black: #0e0e0e;
+  --color-deep-black: #0d0d0d;
+
+  --color-surface: #302c42;
+  --color-surface-raised: #403a5f;
 }
 
 @layer base {
   body {
     font: 400 --spacing(4)/1.5 var(--font-primary);
+    background-color: var(--color-surface);
   }
 }
 
