@@ -39,8 +39,8 @@ const Button: React.FC<LinkProps | ButtonProps> = ({
           variant === 'secondary'
             && 'border-2 text-white border-white transition-colors hover:bg-white hover:text-brand-deep',
 
-          size === 'normal' && 'min-w-54',
-          size === 'small' && 'min-w-39',
+          size === 'normal' && 'min-w-80',
+          size === 'small' && 'min-w-48',
 
           className,
         ),
