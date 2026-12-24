@@ -42,7 +42,9 @@
 
 @layer base {
   body {
-    font: 400 --spacing(4)/1.5 var(--font-primary);
+    font-family: var(--font-primary);
+    @apply fl-text-base/lg;
+    line-height: 1.5;
 
     color: var(--color-white);
     background-color: var(--color-surface);
