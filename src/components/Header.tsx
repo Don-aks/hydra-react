@@ -14,7 +14,7 @@ const Header = () => {
     <header className="fixed top-0 inset-x-0 [anchor-name:--header]">
       <div className="container flex justify-between items-end gap-x-8 pt-5 md:items-center">
         <a
-          className="flex items-end gap-x-3 hover:brightness-120 transition-[filter] md:items-center"
+          className="flex items-end gap-x-3 hover:brightness-130 transition-[filter] md:items-center"
           href="/"
         >
           <img

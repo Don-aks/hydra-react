@@ -33,7 +33,7 @@ const Button: React.FC<LinkProps | ButtonProps> = ({
     <Component
       className={twMerge(
         clsx(
-          'inline-flex justify-center items-center p-4 font-bold uppercase rounded hover:brightness-120 transition-[filter]',
+          'inline-flex justify-center items-center p-4 font-bold uppercase rounded hover:brightness-130 transition-[filter]',
 
           variant === 'primary' && 'text-brand-deep bg-brand-gradient',
           variant === 'secondary'

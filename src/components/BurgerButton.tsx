@@ -14,7 +14,7 @@ const BurgerButton = ({ isMenuOpen, onClick, className, ...aria }: Props) => {
     <button
       className={twMerge(
         clsx(
-          'relative grid justify-items-end gap-y-2 hover:brightness-120 transition-[filter]',
+          'relative grid justify-items-end gap-y-2 hover:brightness-130 transition-[filter]',
           'before:absolute before:top-1/2 before:left-1/2 before:size-11 before:-translate-1/2',
           'focus-visible:outline-transparent',
           'focus-visible:before:outline-1 focus-visible:before:outline-current focus-visible:before:rounded-sm',
