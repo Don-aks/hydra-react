@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import clsx from 'clsx';
 
-import logoUrl from '@/assets/icons/logo.svg';
-import logoTextUrl from '@/assets/icons/logo-text.svg';
+import logoUrl from '@/assets/images/logo.svg';
+import logoTextUrl from '@/assets/images/logo-text.svg';
 
 import BurgerButton from './BurgerButton';
 import Button from './Button';
