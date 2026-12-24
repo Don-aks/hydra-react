@@ -35,6 +35,8 @@
 
   --color-surface: #302c42;
   --color-surface-raised: #403a5f;
+
+  --radius: --spacing(10);
 }
 
 @layer base {
