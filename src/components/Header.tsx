@@ -54,28 +54,39 @@ const Header = () => {
             id="menu"
             aria-hidden={!isMenuOpen}
           >
-            <ul className="grid place-items-center gap-x-8 gap-y-6 xl:flex xl:flex-wrap xl:items-center">
-              <li>
-                <a className="hover:text-brand-light transition-colors" href="#about">
-                  About
-                </a>
-              </li>
-              <li>
-                <a className="hover:text-brand-light transition-colors" href="#services">
-                  Services
-                </a>
-              </li>
-              <li>
-                <a className="hover:text-brand-light transition-colors" href="#technologies">
-                  Technologies
-                </a>
-              </li>
-              <li>
-                <a className="hover:text-brand-light transition-colors" href="#how-to">
-                  How To
-                </a>
-              </li>
-            </ul>
+            <div className="grid place-items-center gap-y-24">
+              <ul className="grid place-items-center gap-x-8 gap-y-12 xl:flex xl:flex-wrap xl:items-center">
+                <li>
+                  <a className="hover:text-brand-light transition-colors" href="#about">
+                    About
+                  </a>
+                </li>
+                <li>
+                  <a className="hover:text-brand-light transition-colors" href="#services">
+                    Services
+                  </a>
+                </li>
+                <li>
+                  <a className="hover:text-brand-light transition-colors" href="#technologies">
+                    Technologies
+                  </a>
+                </li>
+                <li>
+                  <a className="hover:text-brand-light transition-colors" href="#how-to">
+                    How To
+                  </a>
+                </li>
+              </ul>
+
+              <div className="grid place-items-center gap-y-6 md:hidden">
+                <Button className="flex" variant="secondary">
+                  Contact us
+                </Button>
+                <Button className="flex" href="#join">
+                  Join Hydra
+                </Button>
+              </div>
+            </div>
           </div>
         </nav>
 
