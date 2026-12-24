@@ -21,6 +21,16 @@
   }
 }
 
+@utility icon-current {
+  [fill]:where(:not([fill^='url(']):not([fill='none'])) {
+    fill: currentColor;
+  }
+
+  [stroke]:where(:not([stroke^='url(']):not([stroke='none'])) {
+    stroke: currentColor;
+  }
+}
+
 @font-face {
   font-family: Montserrat;
   src: url('@/assets/fonts/Montserrat-Regular.woff2') format('woff2');
