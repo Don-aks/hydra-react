@@ -43,7 +43,16 @@
 @layer base {
   body {
     font: 400 --spacing(4)/1.5 var(--font-primary);
+
+    color: var(--color-white);
     background-color: var(--color-surface);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: --spacing(1);
+
+    border-radius: --spacing(0.5);
   }
 }
 
