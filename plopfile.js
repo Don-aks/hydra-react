@@ -13,7 +13,7 @@ export default function (plop) {
     actions: [
       {
         type: 'addMany',
-        destination: 'src/components/{{pascalCase name}}/',
+        destination: 'src/components/',
         base: 'templates/component/',
         templateFiles: 'templates/component/*.hbs',
         stripExtensions: ['hbs'],
