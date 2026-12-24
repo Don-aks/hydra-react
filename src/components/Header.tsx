@@ -25,7 +25,7 @@ const Header = () => {
             height="103"
           />
           <img
-            className="fl-w-12/19 mb-1.5 md:m-0"
+            className="fl-w-12/19 max-md:mb-1.5"
             src={logoTextUrl}
             alt="Thin sans-serif HYDRA text"
             width="76"
@@ -33,7 +33,7 @@ const Header = () => {
           />
         </a>
 
-        <nav className="md:order-9" aria-label="Main navigation">
+        <nav className="md:max-xl:order-9" aria-label="Main navigation">
           <BurgerButton
             className="xl:hidden"
 
@@ -47,9 +47,9 @@ const Header = () => {
 
           <div
             className={clsx(
-              '[position-anchor:--header] fixed inset-0 top-[anchor(bottom)] z-100 grid place-items-center p-10 fl-text-2xl/sm font-bold uppercase bg-surface transition-transform overflow-y-auto',
-              'xl:translate-0 xl:static xl:h-auto xl:block xl:p-0 xl:bg-transparent xl:transition-none xl:overflow-visible',
-              !isMenuOpen && 'translate-x-2/1',
+              '[position-anchor:--header] max-xl:fixed inset-0 top-[anchor(bottom)] z-100 max-xl:grid place-items-center max-xl:p-10 text-3xl font-bold uppercase max-xl:bg-surface max-xl:transition-transform max-xl:overflow-y-auto',
+              'xl:text-sm',
+              !isMenuOpen && 'max-xl:translate-x-2/1',
             )}
             id="menu"
             aria-hidden={!isMenuOpen}
@@ -79,7 +79,7 @@ const Header = () => {
           </div>
         </nav>
 
-        <div className="hidden md:flex md:fl-gap-x-0.1/10 md:ml-auto">
+        <div className="hidden md:flex md:fl-gap-x-0.1/10 md:max-xl:ml-auto">
           <Button variant="secondary" size="small">
             Contact us
           </Button>
