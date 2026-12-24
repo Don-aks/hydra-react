@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "gen": "plop component"
+    "gen": "plop"
   },
   "dependencies": {
     "fluid-tailwindcss": "^1.1.8",

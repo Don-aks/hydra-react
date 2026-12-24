@@ -20,4 +20,26 @@ export default function (plop) {
       },
     ],
   });
+
+  plop.setGenerator('section', {
+    description: 'Create a section',
+
+    prompts: [
+      {
+        type: 'input',
+        name: 'name',
+        message: 'Section name:',
+      },
+    ],
+
+    actions: [
+      {
+        type: 'addMany',
+        destination: 'src/sections/',
+        base: 'templates/section/',
+        templateFiles: 'templates/section/*.hbs',
+        stripExtensions: ['hbs'],
+      },
+    ],
+  });
 }
