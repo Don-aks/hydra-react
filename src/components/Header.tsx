@@ -7,12 +7,21 @@ import logoTextUrl from '@/assets/icons/logo-text.svg';
 import BurgerButton from './BurgerButton';
 import Button from './Button';
 
-const Header = () => {
+interface Props {
+  isScrolled: boolean;
+}
+
+const Header = ({ isScrolled }: Props) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 inset-x-0 [anchor-name:--header]">
-      <div className="container flex justify-between items-end gap-x-8 pt-5 md:items-center">
+    <header
+      className={clsx(
+        '[anchor-name:--header] fixed top-0 inset-x-0 border-b-2 border-transparent transition-colors',
+        isScrolled && 'bg-surface border-white/50',
+      )}
+    >
+      <div className="container flex justify-between items-end gap-x-8 pt-5 pb-6 md:items-center">
         <a
           className="flex items-end gap-x-3 hover:brightness-130 transition-[filter] md:items-center"
           href="/"
