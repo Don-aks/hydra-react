@@ -54,6 +54,10 @@
   }
 }
 
+@utility bg-brand-gradient {
+  background-image: linear-gradient(to right, var(--color-brand-light), var(--color-brand));
+}
+
 @font-face {
   font-family: Montserrat;
   src: url('@/assets/fonts/Montserrat-Regular.woff2') format('woff2');
