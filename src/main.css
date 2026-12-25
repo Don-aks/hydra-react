@@ -38,6 +38,10 @@
 
   --radius: --spacing(10);
   --default-transition-duration: 300ms;
+
+  --fade-gradient:
+    var(--color-brand-deep), var(--color-brand-light) 35%, var(--color-brand) 69%,
+    var(--color-brand-deep);
 }
 
 @layer base {
@@ -52,6 +56,23 @@
 
   button:where(:not(:disabled)) {
     cursor: pointer;
+  }
+
+  button:where([aria-label]:not(:disabled)),
+  a:where([aria-label][href]) {
+    position: relative;
+    display: inline-flex;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: --spacing(11);
+      height: --spacing(11);
+
+      translate: -50% -50%;
+    }
   }
 
   :focus-visible {
@@ -74,6 +95,14 @@
 
 @utility bg-brand-gradient {
   background-image: linear-gradient(to right, var(--color-brand), var(--color-brand-light));
+}
+
+@utility border-fade-gradient-to-right {
+  border-image: linear-gradient(to right, var(--fade-gradient)) 1;
+}
+
+@utility border-bold-gradient-to-bottom {
+  border-image: linear-gradient(to bottom, var(--fade-gradient)) 1;
 }
 
 @utility link {
