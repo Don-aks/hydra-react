@@ -27,6 +27,7 @@ const Footer = () => {
                 alt="Hydra logotype with four stylized dragon or serpent heads at the ends"
                 width="185"
                 height="185"
+                loading="lazy"
               />
             </a>
           </div>
@@ -93,7 +94,7 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   aria-label="Facebook"
                 >
-                  <img src={fbLogo} alt="" width="32" height="32" />
+                  <img src={fbLogo} alt="" width="32" height="32" loading="lazy" />
                 </a>
               </li>
               <li>
@@ -104,7 +105,7 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   aria-label="Twitter"
                 >
-                  <img src={twLogo} alt="" width="32" height="32" />
+                  <img src={twLogo} alt="" width="32" height="32" loading="lazy" />
                 </a>
               </li>
               <li>
@@ -115,7 +116,7 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
                 >
-                  <img src={inLogo} alt="" width="32" height="32" />
+                  <img src={inLogo} alt="" width="32" height="32" loading="lazy" />
                 </a>
               </li>
               <li>
@@ -126,7 +127,7 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   aria-label="YouTube"
                 >
-                  <img src={ytLogo} alt="" width="32" height="32" />
+                  <img src={ytLogo} alt="" width="32" height="32" loading="lazy" />
                 </a>
               </li>
               <li>
@@ -137,7 +138,7 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   aria-label="Instagram"
                 >
-                  <img src={instLogo} alt="" width="32" height="32" />
+                  <img src={instLogo} alt="" width="32" height="32" loading="lazy" />
                 </a>
               </li>
               <li>
@@ -148,7 +149,7 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   aria-label="Pinterest"
                 >
-                  <img src={pinLogo} alt="" width="32" height="32" />
+                  <img src={pinLogo} alt="" width="32" height="32" loading="lazy" />
                 </a>
               </li>
             </ul>
