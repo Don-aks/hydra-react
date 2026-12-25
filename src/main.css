@@ -19,7 +19,7 @@
 
 @utility container {
   max-width: --spacing(318);
-  padding-inline: --spacing(4);
+  padding-inline: --spacing(5);
   margin-inline: auto;
 }
 
