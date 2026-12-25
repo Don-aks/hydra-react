@@ -1,5 +1,8 @@
+import { useEffect, useRef } from 'react';
 import clsx from 'clsx';
 import { twMerge } from 'tailwind-merge';
+
+import drawLinesOnScroll from '@/utilities/drawLinesOnScroll.js';
 
 import Button from './Button';
 import FooterDecorDesktop from '@/assets/images/footer-decor.svg?react';
@@ -21,12 +24,22 @@ const Separator = () => (
 );
 
 const Footer = () => {
+  const decorDesktopRef = useRef<SVGSVGElement>(null);
+  const decorMobileRef = useRef<SVGSVGElement>(null);
   const decorClasses = 'absolute top-0 left-1/2 -translate-x-1/2 -z-1';
+
+  useEffect(() => drawLinesOnScroll([decorMobileRef, decorDesktopRef]), []);
 
   return (
     <footer className="relative font-bold uppercase overflow-x-clip">
-      <FooterDecorDesktop className={twMerge(clsx(decorClasses, '-top-80 max-lg:hidden'))} />
-      <FooterDecorMobile className={twMerge(clsx(decorClasses, 'lg:hidden'))} />
+      <FooterDecorDesktop
+        className={twMerge(clsx(decorClasses, '-top-80 max-lg:hidden'))}
+        ref={decorDesktopRef}
+      />
+      <FooterDecorMobile
+        className={twMerge(clsx(decorClasses, 'lg:hidden'))}
+        ref={decorMobileRef}
+      />
 
       <div className="container pt-20 pb-14 lg:pt-10">
         <div className="grid max-lg:place-items-center max-lg:gap-y-14 pb-15 mb-10 border-b border-fade-gradient-to-right lg:grid-cols-[285fr_319fr_285fr_363fr] lg:fl-gap-x-1/22 lg:pb-18 lg:mb-12">
