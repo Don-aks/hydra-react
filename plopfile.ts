@@ -1,4 +1,6 @@
-export default function (plop) {
+import type { NodePlopAPI } from 'plop';
+
+export default function (plop: NodePlopAPI) {
   plop.setGenerator('component', {
     description: 'Create a component',
 
