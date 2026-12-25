@@ -1,4 +1,9 @@
+import clsx from 'clsx';
+import { twMerge } from 'tailwind-merge';
+
 import Button from './Button';
+import FooterDecorDesktop from '@/assets/images/footer-decor.svg?react';
+import FooterDecorMobile from '@/assets/images/footer-decor-mobile.svg?react';
 
 import logo from '@/assets/images/logo.svg';
 import fbLogo from '@/assets/icons/facebook.svg';
@@ -16,9 +21,14 @@ const Separator = () => (
 );
 
 const Footer = () => {
+  const decorClasses = 'absolute top-0 left-1/2 -translate-x-1/2 -z-1';
+
   return (
-    <footer className="font-bold uppercase">
-      <div className="container pb-14">
+    <footer className="relative font-bold uppercase overflow-x-clip">
+      <FooterDecorDesktop className={twMerge(clsx(decorClasses, '-top-80 max-lg:hidden'))} />
+      <FooterDecorMobile className={twMerge(clsx(decorClasses, 'lg:hidden'))} />
+
+      <div className="container pt-20 pb-14 lg:pt-10">
         <div className="grid max-lg:place-items-center max-lg:gap-y-14 pb-15 mb-10 border-b border-fade-gradient-to-right lg:grid-cols-[285fr_319fr_285fr_363fr] lg:fl-gap-x-1/22 lg:pb-18 lg:mb-12">
           <div className="grid place-items-center lg:not-last:border-r-6 lg:not-last:fl-pr-1/15 border-bold-gradient-to-bottom">
             <a className="hover-brightness" href="/">
