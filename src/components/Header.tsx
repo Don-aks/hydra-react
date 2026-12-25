@@ -17,7 +17,7 @@ const Header = ({ isScrolled }: Props) => {
   return (
     <header
       className={clsx(
-        '[anchor-name:--header] fixed top-0 inset-x-0 border-b-2 border-transparent transition-colors',
+        '[anchor-name:--header] fixed top-0 inset-x-0 z-100 border-b-2 border-transparent transition-colors',
         isScrolled && 'bg-surface border-white/50',
       )}
     >
