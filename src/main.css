@@ -73,7 +73,7 @@
 }
 
 @utility bg-brand-gradient {
-  background-image: linear-gradient(to right, var(--color-brand-light), var(--color-brand));
+  background-image: linear-gradient(to right, var(--color-brand), var(--color-brand-light));
 }
 
 @utility link {
