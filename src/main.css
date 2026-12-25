@@ -76,6 +76,16 @@
   background-image: linear-gradient(to right, var(--color-brand-light), var(--color-brand));
 }
 
+@utility link {
+  @apply hover:text-brand-light;
+  @apply transition-colors;
+}
+
+@utility hover-brightness {
+  @apply hover:brightness-130;
+  @apply transition-[filter];
+}
+
 @font-face {
   font-family: Montserrat;
   src: url('@/assets/fonts/Montserrat-Regular.woff2') format('woff2');

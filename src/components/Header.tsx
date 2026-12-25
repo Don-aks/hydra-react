@@ -22,10 +22,7 @@ const Header = ({ isScrolled }: Props) => {
       )}
     >
       <div className="container flex justify-between items-end gap-x-8 pt-5 pb-6 md:items-center">
-        <a
-          className="flex items-end gap-x-3 hover:brightness-130 transition-[filter] md:items-center"
-          href="/"
-        >
+        <a className="flex items-end gap-x-3 hover-brightness md:items-center" href="/">
           <img
             className="fl-w-15/25 aspect-[1.15] md:aspect-square"
             src={logoUrl}
@@ -45,10 +42,8 @@ const Header = ({ isScrolled }: Props) => {
         <nav className="md:max-xl:order-9" aria-label="Main navigation">
           <BurgerButton
             className="xl:hidden"
-
             isMenuOpen={isMenuOpen}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-
             aria-label="Open menu"
             aria-expanded={isMenuOpen}
             aria-controls="menu"
@@ -66,22 +61,22 @@ const Header = ({ isScrolled }: Props) => {
             <div className="grid place-items-center gap-y-24">
               <ul className="grid place-items-center gap-x-8 gap-y-12 xl:flex xl:flex-wrap xl:items-center">
                 <li>
-                  <a className="hover:text-brand-light transition-colors" href="#about">
+                  <a className="link" href="#about">
                     About
                   </a>
                 </li>
                 <li>
-                  <a className="hover:text-brand-light transition-colors" href="#services">
+                  <a className="link" href="#services">
                     Services
                   </a>
                 </li>
                 <li>
-                  <a className="hover:text-brand-light transition-colors" href="#technologies">
+                  <a className="link" href="#technologies">
                     Technologies
                   </a>
                 </li>
                 <li>
-                  <a className="hover:text-brand-light transition-colors" href="#how-to">
+                  <a className="link" href="#how-to">
                     How To
                   </a>
                 </li>
