@@ -17,9 +17,17 @@ const getAnimation = (scrolled: boolean, length: number) => {
   return [{ strokeDashoffset: scrolled ? length : 0 }, { strokeDashoffset: scrolled ? 0 : length }];
 };
 
+interface DrawLinesOptions {
+  observerOptions?: IntersectionObserverInit;
+  animationOptions?: KeyframeAnimationOptions;
+}
+
 const drawLinesOnScroll = (
   svgsRefs: RefObject<null | SVGSVGElement>[],
-  observerOptions: IntersectionObserverInit = { rootMargin: '0px 0px -50%' },
+  {
+    observerOptions = { rootMargin: '0px 0px -50%' },
+    animationOptions = { duration: 777, fill: 'both' },
+  }: DrawLinesOptions = {},
 ) => {
   const svgs = new Map<Element, Map<SVGPathElement, number>>();
 
@@ -29,10 +37,7 @@ const drawLinesOnScroll = (
       if (!paths) return;
 
       paths.forEach((length, path) => {
-        path.animate(getAnimation(entry.isIntersecting, length), {
-          duration: 777,
-          fill: 'both',
-        });
+        path.animate(getAnimation(entry.isIntersecting, length), animationOptions);
       });
     });
   }, observerOptions);
