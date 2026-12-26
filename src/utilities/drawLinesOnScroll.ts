@@ -22,11 +22,13 @@ interface DrawLinesOptions {
   animationOptions?: KeyframeAnimationOptions;
 }
 
+export const defaultAnimationOptions: KeyframeAnimationOptions = { duration: 777, fill: 'both' };
+
 const drawLinesOnScroll = (
   svgsRefs: RefObject<null | SVGSVGElement>[],
   {
     observerOptions = { rootMargin: '0px 0px -50%' },
-    animationOptions = { duration: 777, fill: 'both' },
+    animationOptions = defaultAnimationOptions,
   }: DrawLinesOptions = {},
 ) => {
   const svgs = new Map<Element, Map<SVGPathElement, number>>();
