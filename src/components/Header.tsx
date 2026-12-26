@@ -18,7 +18,7 @@ const Header = ({ isScrolled }: Props) => {
     <header
       className={clsx(
         'fixed inset-x-0 top-0 z-100 border-b-2 border-transparent transition-colors [anchor-name:--header]',
-        isScrolled && 'bg-surface border-white/50',
+        (isScrolled || isMenuOpen) && 'bg-surface border-white/50',
       )}
     >
       <div className="container flex items-end justify-between gap-x-8 pt-5 pb-6 md:items-center">
