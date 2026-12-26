@@ -4,6 +4,8 @@ import Header from '@/components/Header.js';
 import Footer from '@/components/Footer.js';
 import Button from '@/components/Button';
 
+import Hero from '@/sections/Hero.js';
+
 const SkipToContent = () => (
   <Button
     href="#main"
@@ -33,7 +35,9 @@ const App = () => {
 
       <Header isScrolled={isScrolled} />
 
-      <main className="flex-1" id="main" tabIndex={-1}></main>
+      <main className="flex-1" id="main" tabIndex={-1}>
+        <Hero />
+      </main>
 
       <Footer />
     </div>

@@ -35,8 +35,12 @@
 
   --color-surface: #302c42;
   --color-surface-raised: #403a5f;
+  --color-surface-deep: #211e2e;
+  --color-panel: #3a3456;
 
   --radius: --spacing(10);
+  --radius-xl: --spacing(25);
+  --radius-2xl: --spacing(60);
   --default-transition-duration: 300ms;
 
   --fade-gradient:
@@ -107,6 +111,12 @@
 
 @utility border-bold-gradient-to-bottom {
   border-image: linear-gradient(to bottom, var(--fade-gradient)) 1;
+}
+
+@utility text-gradient {
+  background: linear-gradient(269deg, var(--color-brand-light) -3.72%, var(--color-brand) 82.17%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 @utility link {
