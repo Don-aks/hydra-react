@@ -5,17 +5,5 @@ export default {
     autoprefixer: {
       grid: true,
     },
-
-    ...(isProd && {
-      'postcss-pxtorem': {
-        rootValue: 16,
-        unitPrecision: 5,
-        propList: ['*'],
-        selectorBlackList: [],
-        replace: true,
-        mediaQuery: true,
-        minPixelValue: 1,
-      },
-    }),
   },
 };
