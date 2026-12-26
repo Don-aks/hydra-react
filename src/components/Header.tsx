@@ -27,15 +27,15 @@ const Header = ({ isScrolled }: Props) => {
             className="fl-w-15/25 aspect-[1.15] md:aspect-square"
             src={logoUrl}
             alt="Logotype with four stylized dragon or serpent heads at the ends"
-            width="103"
-            height="103"
+            width={103}
+            height={103}
           />
           <img
             className="fl-w-12/19 max-md:mb-1.5"
             src={logoTextUrl}
             alt="Thin sans-serif HYDRA text"
-            width="76"
-            height="46"
+            width={76}
+            height={46}
           />
         </a>
 
