@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import Button from '@/components/Button.js';
 import HeroPanel from '@/components/HeroPanel';
 
-import drawLinesOnScroll from '@/utilities/drawLinesOnScroll';
+import drawLinesOnScroll, { defaultAnimationOptions } from '@/utilities/drawLinesOnScroll';
 
 import ArrowIcon from '@/assets/icons/arrow.svg?react';
 import LocationPinIcon from '@/assets/icons/location.svg?react';
@@ -44,7 +44,13 @@ const Hero = () => {
   const decorLineRef = useRef<SVGSVGElement>(null);
   const decorLinesGroupRef = useRef<SVGSVGElement>(null);
 
-  useEffect(() => drawLinesOnScroll([decorLineRef, decorLinesGroupRef]), []);
+  useEffect(
+    () =>
+      drawLinesOnScroll([decorLineRef, decorLinesGroupRef], {
+        animationOptions: { ...defaultAnimationOptions, delay: 1000 },
+      }),
+    [],
+  );
 
   return (
     <section className="relative min-h-svh overflow-x-clip">
