@@ -18,13 +18,14 @@
 }
 
 @utility container {
-  max-width: --spacing(318);
+  max-width: var(--container-content);
   padding-inline: --spacing(5);
   margin-inline: auto;
 }
 
 @theme {
   --font-primary: Montserrat, system-ui;
+  --container-content: --spacing(318);
 
   --color-brand: #8176af;
   --color-brand-light: #c0b7e8;
