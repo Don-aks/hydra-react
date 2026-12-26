@@ -14,10 +14,10 @@ const BurgerButton = ({ isMenuOpen, onClick, className, ...aria }: Props) => {
     <button
       className={twMerge(
         clsx(
-          'relative grid justify-items-end gap-y-2 hover-brightness',
+          'hover-brightness relative grid justify-items-end gap-y-2',
           'before:absolute before:top-1/2 before:left-1/2 before:size-11 before:-translate-1/2',
           'focus-visible:outline-transparent',
-          'focus-visible:before:outline-1 focus-visible:before:outline-current focus-visible:before:rounded-sm',
+          'focus-visible:before:rounded-sm focus-visible:before:outline-1 focus-visible:before:outline-current',
           className,
         ),
       )}
@@ -25,13 +25,13 @@ const BurgerButton = ({ isMenuOpen, onClick, className, ...aria }: Props) => {
       onClick={onClick}
       {...aria}
     >
-      <span className={twMerge(clsx(lineClasses, isMenuOpen && '-rotate-45 translate-y-3'))}></span>
+      <span className={twMerge(clsx(lineClasses, isMenuOpen && 'translate-y-3 -rotate-45'))}></span>
 
       <span
         className={twMerge(clsx(lineClasses, 'w-6 transition-opacity', isMenuOpen && 'opacity-0'))}
       ></span>
 
-      <span className={twMerge(clsx(lineClasses, isMenuOpen && 'rotate-45 -translate-y-3'))}></span>
+      <span className={twMerge(clsx(lineClasses, isMenuOpen && '-translate-y-3 rotate-45'))}></span>
     </button>
   );
 };

@@ -31,7 +31,7 @@ const Footer = () => {
   useEffect(() => drawLinesOnScroll([decorMobileRef, decorDesktopRef]), []);
 
   return (
-    <footer className="relative font-bold uppercase overflow-x-clip">
+    <footer className="relative overflow-x-clip font-bold uppercase">
       <FooterDecorDesktop
         className={twMerge(clsx(decorClasses, '-top-80 max-lg:hidden'))}
         ref={decorDesktopRef}
@@ -42,8 +42,8 @@ const Footer = () => {
       />
 
       <div className="container pt-20 pb-14 lg:pt-10">
-        <div className="grid max-lg:place-items-center max-lg:gap-y-14 pb-15 mb-10 border-b border-fade-gradient-to-right lg:grid-cols-[285fr_319fr_285fr_363fr] lg:fl-gap-x-1/22 lg:pb-18 lg:mb-12">
-          <div className="grid place-items-center lg:not-last:border-r-6 lg:not-last:fl-pr-1/15 border-bold-gradient-to-bottom">
+        <div className="border-fade-gradient-to-right lg:fl-gap-x-1/22 mb-10 grid border-b pb-15 max-lg:place-items-center max-lg:gap-y-14 lg:mb-12 lg:grid-cols-[285fr_319fr_285fr_363fr] lg:pb-18">
+          <div className="lg:not-last:fl-pr-1/15 border-bold-gradient-to-bottom grid place-items-center lg:not-last:border-r-6">
             <a className="hover-brightness" href="/">
               <img
                 src={logo}
@@ -55,7 +55,7 @@ const Footer = () => {
             </a>
           </div>
 
-          <ul className="flex flex-col gap-y-4 lg:not-last:border-r-6 border-bold-gradient-to-bottom max-lg:hidden">
+          <ul className="border-bold-gradient-to-bottom flex flex-col gap-y-4 max-lg:hidden lg:not-last:border-r-6">
             <li>
               <a className="link" href="#about">
                 About
@@ -83,7 +83,7 @@ const Footer = () => {
             </li>
           </ul>
 
-          <ul className="flex flex-col gap-y-4 lg:not-last:border-r-6 border-bold-gradient-to-bottom max-lg:hidden">
+          <ul className="border-bold-gradient-to-bottom flex flex-col gap-y-4 max-lg:hidden lg:not-last:border-r-6">
             <li>
               <a className="link" href="#">
                 F.A.Q
@@ -106,9 +106,9 @@ const Footer = () => {
             </li>
           </ul>
 
-          <div className="max-lg:text-center lg:not-last:border-r-6 border-bold-gradient-to-bottom">
+          <div className="border-bold-gradient-to-bottom max-lg:text-center lg:not-last:border-r-6">
             <h2 className="mb-9">Socialize with Hydra</h2>
-            <ul className="flex flex-wrap max-lg:justify-center items-center gap-4 mb-12">
+            <ul className="mb-12 flex flex-wrap items-center gap-4 max-lg:justify-center">
               <li>
                 <a
                   className="hover-brightness"
@@ -180,7 +180,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <p className="text-base text-center">
+        <p className="text-center text-base">
           <small>
             {new Date().getFullYear()} &copy; Hydra Landing Page
             <Separator />

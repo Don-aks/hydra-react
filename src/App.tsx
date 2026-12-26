@@ -17,7 +17,7 @@ const App = () => {
   }, []);
 
   return (
-    <div className="flex flex-col min-h-svh">
+    <div className="flex min-h-svh flex-col">
       <div ref={sentinelRef} aria-hidden="true" />
       <Header isScrolled={isScrolled} />
       <main className="flex-1"></main>

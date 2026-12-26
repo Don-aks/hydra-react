@@ -17,12 +17,12 @@ const Header = ({ isScrolled }: Props) => {
   return (
     <header
       className={clsx(
-        '[anchor-name:--header] fixed top-0 inset-x-0 z-100 border-b-2 border-transparent transition-colors',
+        'fixed inset-x-0 top-0 z-100 border-b-2 border-transparent transition-colors [anchor-name:--header]',
         isScrolled && 'bg-surface border-white/50',
       )}
     >
-      <div className="container flex justify-between items-end gap-x-8 pt-5 pb-6 md:items-center">
-        <a className="flex items-end gap-x-3 hover-brightness md:items-center" href="/">
+      <div className="container flex items-end justify-between gap-x-8 pt-5 pb-6 md:items-center">
+        <a className="hover-brightness flex items-end gap-x-3 md:items-center" href="/">
           <img
             className="fl-w-15/25 aspect-[1.15] md:aspect-square"
             src={logoUrl}
@@ -51,7 +51,7 @@ const Header = ({ isScrolled }: Props) => {
 
           <div
             className={clsx(
-              '[position-anchor:--header] max-xl:fixed inset-0 top-[anchor(bottom)] z-100 max-xl:grid place-items-center max-xl:p-10 text-3xl font-bold uppercase max-xl:bg-surface max-xl:transition-transform max-xl:overflow-y-auto',
+              'max-xl:bg-surface inset-0 top-[anchor(bottom)] z-100 place-items-center text-3xl font-bold uppercase [position-anchor:--header] max-xl:fixed max-xl:grid max-xl:overflow-y-auto max-xl:p-10 max-xl:transition-transform',
               'xl:text-sm',
               !isMenuOpen && 'max-xl:translate-x-2/1',
             )}
@@ -94,7 +94,7 @@ const Header = ({ isScrolled }: Props) => {
           </div>
         </nav>
 
-        <div className="hidden md:flex md:fl-gap-x-0.1/10 md:max-xl:ml-auto">
+        <div className="md:fl-gap-x-0.1/10 hidden md:flex md:max-xl:ml-auto">
           <Button variant="secondary" size="small">
             Contact us
           </Button>
