@@ -3,7 +3,7 @@ import { memo } from 'react';
 type ItemType = { link: string; label: string };
 
 const Item = ({ link, label }: ItemType) => (
-  <li key={link}>
+  <li>
     <a className="link" href={link}>
       {label}
     </a>
@@ -19,7 +19,7 @@ const Menu = ({ className, items }: Props) => {
   return (
     <ul className={className}>
       {items.map((item) => (
-        <Item {...item} />
+        <Item {...item} key={item.link !== '#' ? item.link : item.label} />
       ))}
     </ul>
   );
