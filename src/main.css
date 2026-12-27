@@ -103,7 +103,7 @@
 }
 
 @utility bg-brand-gradient {
-  background-image: linear-gradient(to right, var(--color-brand), var(--color-brand-light));
+  @apply from-brand to-brand-light bg-linear-to-r;
 }
 
 @utility border-fade-gradient-to-right {
