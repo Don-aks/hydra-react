@@ -1,4 +1,5 @@
 import clsx from 'clsx';
+import { memo } from 'react';
 import { twMerge } from 'tailwind-merge';
 
 interface Props {
@@ -53,4 +54,4 @@ const Button: React.FC<LinkProps | ButtonProps> = ({
   );
 };
 
-export default Button;
+export default memo(Button);

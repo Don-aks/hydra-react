@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import clsx from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
@@ -24,31 +24,25 @@ const Separator = () => (
   </>
 );
 
+const firstMenu = [
+  { link: '#about', label: 'About' },
+  { link: '#services', label: 'Services' },
+  { link: '#technologies', label: 'Technologies' },
+  { link: '#how-to', label: 'How to' },
+  { link: '#join', label: 'join Hydra' },
+];
+
+const secondMenu = [
+  { link: '#', label: 'F.A.Q' },
+  { link: '#', label: 'Sitemap' },
+  { link: '#', label: 'Conditions' },
+  { link: '#', label: 'Licenses' },
+];
+
 const Footer = () => {
   const decorDesktopRef = useRef<SVGSVGElement>(null);
   const decorMobileRef = useRef<SVGSVGElement>(null);
   const decorClasses = 'absolute top-0 left-1/2 -translate-x-1/2 -z-1';
-
-  const firstMenu = useMemo(
-    () => [
-      { link: '#about', label: 'About' },
-      { link: '#services', label: 'Services' },
-      { link: '#technologies', label: 'Technologies' },
-      { link: '#how-to', label: 'How to' },
-      { link: '#join', label: 'join Hydra' },
-    ],
-    [],
-  );
-
-  const secondMenu = useMemo(
-    () => [
-      { link: '#', label: 'F.A.Q' },
-      { link: '#', label: 'Sitemap' },
-      { link: '#', label: 'Conditions' },
-      { link: '#', label: 'Licenses' },
-    ],
-    [],
-  );
 
   useEffect(() => drawLinesOnScroll([decorMobileRef, decorDesktopRef]), []);
 

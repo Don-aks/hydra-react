@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import clsx from 'clsx';
 
 import logoUrl from '@/assets/images/logo.svg';
@@ -8,21 +8,19 @@ import Menu from './Menu';
 import Button from './Button';
 import BurgerButton from './BurgerButton';
 
+const menu = [
+  { link: '#about', label: 'About' },
+  { link: '#services', label: 'Services' },
+  { link: '#technologies', label: 'Technologies' },
+  { link: '#how-to', label: 'How To' },
+];
+
 interface Props {
   isScrolled: boolean;
 }
 
 const Header = ({ isScrolled }: Props) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const menu = useMemo(
-    () => [
-      { link: '#about', label: 'About' },
-      { link: '#services', label: 'Services' },
-      { link: '#technologies', label: 'Technologies' },
-      { link: '#how-to', label: 'How To' },
-    ],
-    [],
-  );
 
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? 'hidden' : '';
@@ -31,6 +29,8 @@ const Header = ({ isScrolled }: Props) => {
       document.body.style.overflow = '';
     };
   }, [isMenuOpen]);
+
+  const toggleMenuState = useCallback(() => setIsMenuOpen((prevState) => !prevState), []);
 
   return (
     <header
@@ -62,7 +62,7 @@ const Header = ({ isScrolled }: Props) => {
           <BurgerButton
             className="xl:hidden"
             isMenuOpen={isMenuOpen}
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            onClick={toggleMenuState}
             aria-label="Open menu"
             aria-expanded={isMenuOpen}
             aria-controls="menu"

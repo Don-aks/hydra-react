@@ -1,3 +1,5 @@
+import { memo } from 'react';
+
 type ItemType = { link: string; label: string };
 
 const Item = ({ link, label }: ItemType) => (
@@ -23,4 +25,4 @@ const Menu = ({ className, items }: Props) => {
   );
 };
 
-export default Menu;
+export default memo(Menu);
