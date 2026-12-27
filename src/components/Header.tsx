@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import clsx from 'clsx';
 
 import logoUrl from '@/assets/images/logo.svg';
 import logoTextUrl from '@/assets/images/logo-text.svg';
 
-import BurgerButton from './BurgerButton';
+import Menu from './Menu';
 import Button from './Button';
+import BurgerButton from './BurgerButton';
 
 interface Props {
   isScrolled: boolean;
@@ -13,6 +14,15 @@ interface Props {
 
 const Header = ({ isScrolled }: Props) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menu = useMemo(
+    () => [
+      { link: '#about', label: 'About' },
+      { link: '#services', label: 'Services' },
+      { link: '#technologies', label: 'Technologies' },
+      { link: '#how-to', label: 'How To' },
+    ],
+    [],
+  );
 
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? 'hidden' : '';
@@ -68,28 +78,10 @@ const Header = ({ isScrolled }: Props) => {
             aria-hidden={!isMenuOpen}
           >
             <div className="grid place-items-center gap-y-24">
-              <ul className="grid place-items-center gap-x-8 gap-y-12 xl:flex xl:flex-wrap xl:items-center">
-                <li>
-                  <a className="link" href="#about">
-                    About
-                  </a>
-                </li>
-                <li>
-                  <a className="link" href="#services">
-                    Services
-                  </a>
-                </li>
-                <li>
-                  <a className="link" href="#technologies">
-                    Technologies
-                  </a>
-                </li>
-                <li>
-                  <a className="link" href="#how-to">
-                    How To
-                  </a>
-                </li>
-              </ul>
+              <Menu
+                className="grid place-items-center gap-x-8 gap-y-12 xl:flex xl:flex-wrap xl:items-center"
+                items={menu}
+              />
 
               <div className="grid place-items-center gap-y-6 md:hidden">
                 <Button className="flex" variant="secondary">

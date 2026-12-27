@@ -1,9 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import clsx from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
 import drawLinesOnScroll from '@/utilities/drawLinesOnScroll.js';
 
+import Menu from './Menu';
 import Button from './Button';
 import FooterDecorDesktop from '@/assets/images/footer-decor.svg?react';
 import FooterDecorMobile from '@/assets/images/footer-decor-mobile.svg?react';
@@ -27,6 +28,27 @@ const Footer = () => {
   const decorDesktopRef = useRef<SVGSVGElement>(null);
   const decorMobileRef = useRef<SVGSVGElement>(null);
   const decorClasses = 'absolute top-0 left-1/2 -translate-x-1/2 -z-1';
+
+  const firstMenu = useMemo(
+    () => [
+      { link: '#about', label: 'About' },
+      { link: '#services', label: 'Services' },
+      { link: '#technologies', label: 'Technologies' },
+      { link: '#how-to', label: 'How to' },
+      { link: '#join', label: 'join Hydra' },
+    ],
+    [],
+  );
+
+  const secondMenu = useMemo(
+    () => [
+      { link: '#', label: 'F.A.Q' },
+      { link: '#', label: 'Sitemap' },
+      { link: '#', label: 'Conditions' },
+      { link: '#', label: 'Licenses' },
+    ],
+    [],
+  );
 
   useEffect(() => drawLinesOnScroll([decorMobileRef, decorDesktopRef]), []);
 
@@ -55,56 +77,15 @@ const Footer = () => {
             </a>
           </div>
 
-          <ul className="border-bold-gradient-to-bottom flex flex-col gap-y-4 max-lg:hidden lg:not-last:border-r-6">
-            <li>
-              <a className="link" href="#about">
-                About
-              </a>
-            </li>
-            <li>
-              <a className="link" href="#services">
-                Services
-              </a>
-            </li>
-            <li>
-              <a className="link" href="#technologies">
-                Technologies
-              </a>
-            </li>
-            <li>
-              <a className="link" href="#how-to">
-                How to
-              </a>
-            </li>
-            <li>
-              <a className="link" href="#join">
-                Join Hydra
-              </a>
-            </li>
-          </ul>
+          <Menu
+            className="border-bold-gradient-to-bottom flex flex-col gap-y-4 max-lg:hidden lg:not-last:border-r-6"
+            items={firstMenu}
+          />
 
-          <ul className="border-bold-gradient-to-bottom flex flex-col gap-y-4 max-lg:hidden lg:not-last:border-r-6">
-            <li>
-              <a className="link" href="#">
-                F.A.Q
-              </a>
-            </li>
-            <li>
-              <a className="link" href="#">
-                Sitemap
-              </a>
-            </li>
-            <li>
-              <a className="link" href="#">
-                Conditions
-              </a>
-            </li>
-            <li>
-              <a className="link" href="#">
-                Licenses
-              </a>
-            </li>
-          </ul>
+          <Menu
+            className="border-bold-gradient-to-bottom flex flex-col gap-y-4 max-lg:hidden lg:not-last:border-r-6"
+            items={secondMenu}
+          />
 
           <div className="border-bold-gradient-to-bottom max-lg:text-center lg:not-last:border-r-6">
             <h2 className="mb-9">Socialize with Hydra</h2>
