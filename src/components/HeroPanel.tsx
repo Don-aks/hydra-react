@@ -6,8 +6,6 @@ import { SwiperSlide } from 'swiper/react';
 import getTwBp from '@/utilities/getTwBp.js';
 import CustomSwiper from './CustomSwiper.js';
 
-import styles from './HeroPanel.module.css';
-
 interface ItemProps {
   link: string;
   Icon: React.ElementType;
@@ -36,8 +34,9 @@ const HeroPanel = ({ items }: { items: ItemProps[] }) => {
   return (
     <CustomSwiper
       containerClassName="from-panel/95 to-surface-deep fl-px-2/10 fl-py-4/6 fl-gap-x-1/3 flex items-center justify-between rounded-xl bg-radial bg-center lg:bg-size-[50%_2901%]"
-      swiperClassName={clsx(styles.heroPanelSwiper, 'fl-mt-1/4')}
+      swiperClassName="fl-mt-1/4"
       wrapperClass="xl:grid! xl:grid-cols-3 xl:grid-rows-[auto_auto] xl:gap-x-6 xl:transform-none!"
+      breakpoint="xl"
 
       arrow={{
         className: 'static translate-none xl:hidden',
@@ -49,24 +48,28 @@ const HeroPanel = ({ items }: { items: ItemProps[] }) => {
       watchSlidesProgress={true}
       breakpoints={{
         240: {
-          enabled: true,
           slidesPerView: 1,
           spaceBetween: 0,
         },
 
         [getTwBp('md')]: {
-          enabled: true,
           slidesPerView: 2,
           spaceBetween: 24,
-        },
-
-        [getTwBp('xl')]: {
-          enabled: false,
         },
       }}
     >
       {items.map((item) => (
-        <SwiperSlide className={twMerge(clsx(itemClasses, 'xl:w-full!'))} key={item.link}>
+        <SwiperSlide
+          className={twMerge(
+            clsx(
+              itemClasses,
+              'xl:w-full!',
+              'max-xl:not-[.swiper-slide-visible]:border-r-transparent',
+              'max-xl:[&.swiper-slide-visible:not(:has(~.swiper-slide-visible))]:border-r-transparent',
+            ),
+          )}
+          key={item.link}
+        >
           <Item {...item} />
         </SwiperSlide>
       ))}
