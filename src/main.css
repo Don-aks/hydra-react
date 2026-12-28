@@ -106,6 +106,10 @@
   @apply from-brand to-brand-light bg-linear-to-r;
 }
 
+@utility bg-brand-gradient-reversed {
+  @apply bg-brand-gradient bg-linear-to-l;
+}
+
 @utility border-fade-gradient-to-right {
   border-image: linear-gradient(to right, var(--fade-gradient)) 1;
 }
