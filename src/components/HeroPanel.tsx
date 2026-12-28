@@ -37,7 +37,7 @@ const HeroPanel = ({ items }: { items: ItemProps[] }) => {
     <CustomSwiper
       containerClassName="from-panel/95 to-surface-deep fl-px-2/10 fl-py-4/6 fl-gap-x-1/3 flex items-center justify-between rounded-xl bg-radial bg-center lg:bg-size-[50%_2901%]"
       swiperClassName={clsx(styles.heroPanelSwiper, 'fl-mt-1/4')}
-      wrapperClass="xl:grid xl:grid-cols-3 xl:grid-rows-[auto_auto] xl:gap-x-6"
+      wrapperClass="xl:grid! xl:grid-cols-3 xl:grid-rows-[auto_auto] xl:gap-x-6 xl:transform-none!"
 
       arrow={{
         className: 'static translate-none xl:hidden',
