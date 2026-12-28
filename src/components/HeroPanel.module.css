@@ -1,0 +1,8 @@
+@reference '@/main.css';
+
+.heroPanelSwiper {
+  :global(.swiper-slide):not(:global(.swiper-slide-visible)),
+  :global(.swiper-slide-visible:not(:has(~ .swiper-slide-visible))) {
+    @apply border-r-transparent;
+  }
+}
