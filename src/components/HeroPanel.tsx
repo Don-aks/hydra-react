@@ -18,24 +18,24 @@ interface ItemProps {
 const itemClasses = 'border-brand-light/33 md:not-last:border-r xl:not-last:pr-6';
 const Item = ({ link, Icon, title, text }: ItemProps) => (
   <a
-    className="hover-brightness fl-pr-3/6 fl-gap-x-3/6 grid grid-cols-[auto_auto] grid-rows-[auto_auto] gap-y-2"
+    className="hover-brightness fl-pr-3/6 fl-gap-x-1/6 grid grid-cols-[auto_auto] gap-y-2 max-sm:items-center sm:grid-rows-[auto_auto]"
     href={link}
     target="_blank"
     rel="noopener noreferrer"
   >
-    <div className="row-span-2 grid size-18 place-items-center place-self-center">
+    <div className="grid size-18 place-items-center place-self-center sm:row-span-2">
       <Icon />
     </div>
 
-    <h2 className="text-2xl leading-[1.2] font-bold">{title}</h2>
-    {text && <p>{text}</p>}
+    <h2 className="text-2xl leading-[1.2] font-bold max-sm:hidden">{title}</h2>
+    {text && <p className="wrap-anywhere">{text}</p>}
   </a>
 );
 
 const HeroPanel = ({ items }: { items: ItemProps[] }) => {
   return (
     <CustomSwiper
-      containerClassName="from-panel/95 to-surface-deep fl-px-4/10 fl-py-2/6 fl-gap-x-1/3 flex items-center justify-between rounded-xl bg-radial bg-size-[50%_2901%] bg-center"
+      containerClassName="from-panel/95 to-surface-deep fl-px-2/10 fl-py-4/6 fl-gap-x-1/3 flex items-center justify-between rounded-xl bg-radial bg-center lg:bg-size-[50%_2901%]"
       swiperClassName={clsx(styles.heroPanelSwiper, 'fl-mt-1/4')}
       wrapperClass="xl:grid xl:grid-cols-3 xl:grid-rows-[auto_auto] xl:gap-x-6"
 
