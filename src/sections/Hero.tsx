@@ -70,7 +70,9 @@ const Hero = () => {
             </p>
 
             <div className="flex items-center gap-10 max-lg:flex-col">
-              <Button className="max-lg:w-full">Build your World</Button>
+              <Button className="max-lg:w-full" href="#join">
+                Build your World
+              </Button>
               <a
                 className="hover-brightness flex size-11 items-center justify-center max-lg:hidden"
                 href="#"
