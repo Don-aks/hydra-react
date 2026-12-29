@@ -26,7 +26,7 @@ const Item = ({ link, Icon, title, text }: ItemProps) => (
     </div>
 
     <h2 className="text-2xl leading-[1.2] font-bold max-sm:hidden">{title}</h2>
-    {text && <p className="wrap-anywhere">{text}</p>}
+    {text && <p className="max-md:wrap-anywhere">{text}</p>}
   </a>
 );
 
