@@ -1,9 +1,7 @@
 import { memo } from 'react';
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
-import { SwiperSlide } from 'swiper/react';
 
-import getTwBp from '@/utilities/getTwBp.js';
 import CustomSwiper from './CustomSwiper.js';
 
 interface ItemProps {
@@ -13,15 +11,15 @@ interface ItemProps {
   text?: string;
 }
 
-const itemClasses = 'border-brand-light/33 md:not-last:border-r xl:not-last:pr-6';
+const itemClasses = 'border-brand-light/33 md:not-last:border-r';
 const Item = ({ link, Icon, title, text }: ItemProps) => (
   <a
-    className="hover-brightness fl-pr-3/6 fl-gap-x-1/6 grid grid-cols-[auto_auto] gap-y-2 max-sm:items-center sm:grid-rows-[auto_auto]"
+    className="hover-brightness fl-px-3/6 fl-gap-x-3/6 grid grid-cols-[auto_auto] gap-y-2 max-sm:items-center sm:grid-rows-[auto_auto]"
     href={link}
     target="_blank"
     rel="noopener noreferrer"
   >
-    <div className="grid size-18 place-items-center place-self-center sm:row-span-2">
+    <div className="grid place-items-center place-self-center sm:row-span-2">
       <Icon />
     </div>
 
@@ -35,11 +33,19 @@ const HeroPanel = ({ items }: { items: ItemProps[] }) => {
     <CustomSwiper
       containerClassName="from-panel/95 to-surface-deep fl-px-2/10 fl-py-4/6 fl-gap-x-1/3 flex items-center justify-between rounded-xl bg-radial bg-center lg:bg-size-[50%_2901%]"
       swiperClassName="fl-mt-1/4"
-      wrapperClass="xl:grid! xl:grid-cols-3 xl:grid-rows-[auto_auto] xl:gap-x-6 xl:transform-none!"
-      breakpoint="xl"
+      wrapperClassName="grid grid-cols-3 grid-rows-[auto_auto] gap-x-6"
+      slideClassName={twMerge(
+        clsx(
+          itemClasses,
+          'max-xl:not-[.swiper-slide-visible]:border-r-transparent',
+          'max-xl:[&.swiper-slide-visible:not(:has(~.swiper-slide-visible))]:border-r-transparent',
+        ),
+      )}
+
+      disableAtBreakpoint="xl"
 
       arrow={{
-        className: 'static translate-none xl:hidden',
+        className: 'static translate-none',
         style: 'white-bordered',
         size: 'small',
         isAbsolute: false,
@@ -52,26 +58,14 @@ const HeroPanel = ({ items }: { items: ItemProps[] }) => {
           spaceBetween: 0,
         },
 
-        [getTwBp('md')]: {
+        md: {
           slidesPerView: 2,
           spaceBetween: 24,
         },
       }}
     >
       {items.map((item) => (
-        <SwiperSlide
-          className={twMerge(
-            clsx(
-              itemClasses,
-              'xl:w-full!',
-              'max-xl:not-[.swiper-slide-visible]:border-r-transparent',
-              'max-xl:[&.swiper-slide-visible:not(:has(~.swiper-slide-visible))]:border-r-transparent',
-            ),
-          )}
-          key={item.link}
-        >
-          <Item {...item} />
-        </SwiperSlide>
+        <Item {...item} />
       ))}
     </CustomSwiper>
   );
