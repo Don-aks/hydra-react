@@ -53,12 +53,11 @@ const Hero = () => {
   );
 
   return (
-    <section className="relative min-h-svh overflow-x-clip">
-      <DecorLine className="absolute top-69 -z-1 max-lg:hidden" ref={decorLineRef} />
-
+    <section className="min-h-svh overflow-x-clip">
       <div className="container flex flex-col gap-y-13">
         <div className="flex gap-x-20 gap-y-7 pt-34 max-lg:flex-col-reverse max-lg:items-center lg:justify-between lg:pt-63">
-          <div className="flex flex-col gap-y-7 max-lg:text-center lg:basis-lg lg:items-start lg:pt-11">
+          <div className="relative flex flex-col gap-y-7 max-lg:text-center lg:basis-lg lg:items-start lg:pt-11">
+            <DecorLine className="absolute top-6 -left-21 -z-1 max-lg:hidden" ref={decorLineRef} />
             <h1 className="lg:fl-text-3xl/4xl text-3xl leading-[1.2] font-bold capitalize">
               <span className="text-gradient fl-text-4xl/5xl leading-[1.2]">Dive</span> into the
               Depths <br /> of{' '}
