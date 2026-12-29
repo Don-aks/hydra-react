@@ -21,7 +21,7 @@ const Hero = () => {
     () => [
       {
         Icon: LocationPinIcon,
-        link: 'https://share.google/gEhlQZDgnnF8XMEDF',
+        link: 'https://maps.app.goo.gl/FePpoo2zwMvRxMwY7',
         title: 'Pay Us a Visit',
         text: 'Union St, Seattle, WA 98101, United States',
       },
