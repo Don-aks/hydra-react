@@ -5,6 +5,7 @@ import Footer from '@/components/Footer.js';
 import Button from '@/components/Button';
 
 import Hero from '@/sections/Hero.js';
+import About from '@/sections/About.js';
 
 const SkipToContent = () => (
   <Button
@@ -37,6 +38,7 @@ const App = () => {
 
       <main className="flex-1" id="main" tabIndex={-1}>
         <Hero />
+        <About />
       </main>
 
       <Footer />
