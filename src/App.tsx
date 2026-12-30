@@ -37,7 +37,7 @@ const App = () => {
       <Header isScrolled={isScrolled} />
 
       <main className="flex-1" id="main" tabIndex={-1}>
-        <Hero />
+        <Hero secondSectionId="about" />
         <About />
       </main>
 

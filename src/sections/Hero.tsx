@@ -16,7 +16,11 @@ import DecorLinesGroup from '@/assets/images/hero-decor.svg?react';
 import image from '@/assets/images/hero-virtual-reality.jpg?format=webp';
 import imageSrcSet from '@/assets/images/hero-virtual-reality.jpg?w=490;320&as=srcset&format=webp;avif';
 
-const Hero = () => {
+interface Props {
+  secondSectionId: string;
+}
+
+const Hero = ({ secondSectionId }: Props) => {
   const panelItems = useMemo(
     () => [
       {
@@ -76,7 +80,7 @@ const Hero = () => {
               </Button>
               <a
                 className="hover-brightness flex size-11 items-center justify-center max-lg:hidden"
-                href="#"
+                href={`#${secondSectionId}`}
               >
                 <ArrowIcon />
               </a>
