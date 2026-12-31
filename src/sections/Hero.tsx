@@ -57,11 +57,11 @@ const Hero = ({ secondSectionId }: Props) => {
   );
 
   return (
-    <section className="relative min-h-svh overflow-x-clip">
+    <section className="fl-pb-8/11 relative flex min-h-svh flex-col overflow-x-clip">
       <DecorLine className="absolute top-69 -z-1 max-lg:hidden" ref={decorLineRef} />
 
-      <div className="container flex flex-col gap-y-13">
-        <div className="flex gap-x-20 gap-y-7 pt-34 max-lg:flex-col-reverse max-lg:items-center lg:justify-between lg:pt-63">
+      <div className="container flex flex-1 flex-col justify-between gap-y-13 pt-34 lg:gap-y-8 lg:pt-40">
+        <div className="flex gap-x-20 gap-y-7 max-lg:flex-col-reverse max-lg:items-center lg:justify-between">
           <div className="flex flex-col gap-y-7 max-lg:text-center lg:basis-lg lg:items-start lg:pt-11">
             <h1 className="lg:fl-text-3xl/4xl text-3xl leading-[1.2] font-bold capitalize">
               <span className="text-gradient fl-text-4xl/5xl leading-[1.2]">Dive</span> into the
