@@ -95,6 +95,10 @@ const Hero = ({ secondSectionId }: Props) => {
               alt="Side profile of a person with short dark hair wearing a white VR headset and headphones under purple neon lighting."
               width={520}
               height={460}
+              onError={({ currentTarget }) => {
+                // To valid display alt with border-radius
+                currentTarget.classList.add('pt-12', 'pl-12');
+              }}
             />
 
             <DecorLinesGroup
